@@ -3,9 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 type LeafletModule = typeof import("leaflet");
-
-type ReactLeafletModule =
-  typeof import("react-leaflet");
+type ReactLeafletModule = typeof import("react-leaflet");
 
 export default function OfficeMap() {
   const [leaflet, setLeaflet] =
@@ -19,50 +17,35 @@ export default function OfficeMap() {
 
     async function loadMap() {
       try {
-        /* ======================================================
+        /* ==============================
            LOAD LEAFLET CSS
-        ====================================================== */
+        ============================== */
 
-        if (
-          !document.getElementById(
-            "leaflet-css"
-          )
-        ) {
-          const link =
-            document.createElement("link");
+        if (!document.getElementById("leaflet-css")) {
+          const link = document.createElement("link");
 
           link.id = "leaflet-css";
-
           link.rel = "stylesheet";
-
           link.href =
             "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 
           document.head.appendChild(link);
         }
 
-        /* ======================================================
+        /* ==============================
            LOAD LEAFLET
-        ====================================================== */
+        ============================== */
 
-        const leafletModule =
-          await import("leaflet");
-
+        const leafletModule = await import("leaflet");
         const reactLeafletModule =
           await import("react-leaflet");
 
-        if (mounted) {
-          setLeaflet(leafletModule);
+        if (!mounted) return;
 
-          setReactLeaflet(
-            reactLeafletModule
-          );
-        }
+        setLeaflet(leafletModule);
+        setReactLeaflet(reactLeafletModule);
       } catch (error) {
-        console.error(
-          "Failed to load map:",
-          error
-        );
+        console.error("Failed to load map:", error);
       }
     }
 
@@ -73,15 +56,15 @@ export default function OfficeMap() {
     };
   }, []);
 
-  /* ==========================================================
+  /* ==============================
      LOADING
-  ========================================================== */
+  ============================== */
 
   if (!leaflet || !reactLeaflet) {
     return (
       <div className="w-full h-[400px] rounded-3xl overflow-hidden bg-slate-100 flex items-center justify-center">
         <p className="text-slate-500 text-sm">
-          Loading map...
+          Loading office location...
         </p>
       </div>
     );
@@ -94,21 +77,20 @@ export default function OfficeMap() {
     Popup,
   } = reactLeaflet;
 
-  /* ==========================================================
-     NASHIK OFFICE
-  ========================================================== */
+  /* ==============================
+     OFFICE LOCATION
+     Silicon Business Center,
+     Pathardi / Nashik
+  ============================== */
 
-  const officePosition: [
-    number,
-    number
-  ] = [
-    20.007174,
-    73.785055,
+  const officePosition: [number, number] = [
+    19.9475917,
+    73.7748521,
   ];
 
-  /* ==========================================================
+  /* ==============================
      MARKER
-  ========================================================== */
+  ============================== */
 
   const markerIcon = leaflet.icon({
     iconUrl:
@@ -129,9 +111,9 @@ export default function OfficeMap() {
     shadowSize: [41, 41],
   });
 
-  /* ==========================================================
+  /* ==============================
      MAP
-  ========================================================== */
+  ============================== */
 
   return (
     <div className="w-full h-[400px] rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
@@ -157,35 +139,33 @@ export default function OfficeMap() {
         >
 
           <Popup>
-
-            <div className="text-sm leading-5">
+            <div className="text-sm leading-6">
 
               <strong className="font-bold text-base">
-                Softsilicon Infotech LLP
+                SoftSillicon Infotech LLP
               </strong>
 
               <br />
 
-              410, 4th Floor,
+              Office 410, 4th Floor
 
               <br />
 
-              Silicon Business Center,
+              Silicon Business Center
 
               <br />
 
-              Guru Gobind Singh College Road,
+              Guru Gobind Singh College Road
 
               <br />
 
-              Near Pathardi Gaon Circle,
+              Near Pathardi Gaon Circle
 
               <br />
 
               Nashik, Maharashtra 422010
 
             </div>
-
           </Popup>
 
         </Marker>
