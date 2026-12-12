@@ -142,7 +142,7 @@ export default function ContactUsPage() {
                     <input
                       type="text"
                       {...register("name")}
-                      placeholder=" "
+                      placeholder="Pramod Aswale"
                       className="w-full bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm focus:border-primary transition-colors focus:outline-none"
                     />
                     {errors.name && <p className="text-xs text-rose-500 font-medium">{errors.name.message}</p>}
@@ -153,7 +153,7 @@ export default function ContactUsPage() {
                     <input
                       type="email"
                       {...register("email")}
-                      placeholder=" "
+                      placeholder="softsiliconinfotech@gmail.com"
                       className="w-full bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm focus:border-primary transition-colors focus:outline-none"
                     />
                     {errors.email && <p className="text-xs text-rose-500 font-medium">{errors.email.message}</p>}
@@ -166,7 +166,7 @@ export default function ContactUsPage() {
                     <input
                       type="tel"
                       {...register("phone")}
-                      placeholder="  "
+                      placeholder="8411907864"
                       className="w-full bg-white border border-slate-200 px-4 py-3 rounded-xl text-sm focus:border-primary transition-colors focus:outline-none"
                     />
                     {errors.phone && <p className="text-xs text-rose-500 font-medium">{errors.phone.message}</p>}
