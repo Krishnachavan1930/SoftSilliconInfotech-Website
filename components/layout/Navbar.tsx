@@ -282,7 +282,7 @@ export default function Navbar() {
               />
 
               <span>
-                info@SiliconSoftsolutions.in
+                info@softsiliconinfotech.com
               </span>
             </a>
 
