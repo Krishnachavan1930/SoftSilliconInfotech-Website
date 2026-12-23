@@ -106,7 +106,6 @@ function ApplyFormContent() {
 
   const locations = [
     { value: "nashik", label: "Nashik Campus (Guru Gobind Singh College Rd)" },
-    { value: "pune", label: "Pune Tech Hub Center" },
     { value: "online", label: "Online Live Interactive Classroom" },
     { value: "hybrid", label: "Hybrid (Classroom + Remote Live Projects)" },
   ];
